@@ -1,0 +1,9 @@
+# dữ liệu người chơi và cấu hình riêng của từng máy chủ — KHÔNG đưa lên kho
+/data/
+/config.json
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+node_modules/
+__pycache__/
+*.zip

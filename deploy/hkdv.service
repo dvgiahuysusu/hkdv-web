@@ -1,0 +1,23 @@
+# /etc/systemd/system/hkdv.service — chạy máy chủ Hào Kiệt Đại Việt như một dịch vụ (tự chạy lại khi lỗi / khởi động máy)
+[Unit]
+Description=Hao Kiet Dai Viet - may chu game
+After=network.target
+
+[Service]
+Type=simple
+User=hkdv
+WorkingDirectory=/opt/hkdv
+ExecStart=/usr/bin/node /opt/hkdv/server.js
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+LimitNOFILE=65535
+# bảo vệ: dịch vụ chỉ được ghi vào thư mục data
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/hkdv/data
+
+[Install]
+WantedBy=multi-user.target
